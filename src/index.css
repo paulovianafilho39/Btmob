@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-audiowide: "Audiowide", cursive;
+  --font-rajdhani: "Rajdhani", sans-serif;
+  --color-neon-green: #39ff14;
+  --color-neon-red: #ff073a;
+  --color-dark-bg: #000000;
+  --color-dark-card: #141417;
+  --color-dark-border: #242428;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-gray-300 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .neon-glow-green {
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.2), 0 0 20px rgba(57, 255, 20, 0.1);
+  }
+  
+  .neon-glow-red {
+    box-shadow: 0 0 10px rgba(255, 7, 58, 0.2), 0 0 20px rgba(255, 7, 58, 0.1);
+  }
+
+  .neon-border-green {
+    @apply border border-neon-green/30 hover:border-neon-green/60 transition-colors;
+  }
+
+  .neon-border-red {
+    @apply border border-neon-red/30 hover:border-neon-red/60 transition-colors;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+
+  @keyframes pulse-neon {
+    0%, 100% { text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14; }
+    50% { text-shadow: 0 0 20px #39ff14, 0 0 40px #39ff14; }
+  }
+
+  @keyframes boot-line {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-glitch {
+    animation: glitch 0.2s infinite;
+  }
+
+  .animate-pulse-neon {
+    animation: pulse-neon 2s infinite;
+  }
+
+  .boot-text {
+    animation: boot-line 0.5s forwards;
+  }
+}
